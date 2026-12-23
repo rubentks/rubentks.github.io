@@ -1,0 +1,207 @@
+:root {
+  --paper: #f6f1e8;
+  --ink: #3d2a1c;
+  --muted: #6f5644;
+  --line: #e4d8c8;
+  --card: #fffaf3;
+  --accent: #c56a2d;
+  --tile: #f3e2cc;
+  --tile-deep: #e8c9a4;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--ink);
+  background: var(--paper);
+  font-family: "Segoe UI", system-ui, sans-serif;
+  line-height: 1.55;
+}
+
+a {
+  color: inherit;
+}
+
+.wrap {
+  width: min(720px, calc(100% - 40px));
+  margin: 0 auto;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 28px 0 8px;
+}
+
+.brand {
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+}
+
+nav {
+  display: flex;
+  gap: 18px;
+}
+
+nav a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.95rem;
+}
+
+nav a:hover,
+nav a[aria-current="page"] {
+  color: var(--ink);
+}
+
+main {
+  padding: 48px 0 72px;
+}
+
+.kicker {
+  margin: 0 0 10px;
+  color: var(--accent);
+  font-size: 0.82rem;
+  font-weight: 650;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 0;
+  font-family: Georgia, "Iowan Old Style", serif;
+  font-size: clamp(2.6rem, 6vw, 4.2rem);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+}
+
+.lede {
+  max-width: 28rem;
+  margin: 16px 0 0;
+  color: var(--muted);
+  font-size: 1.12rem;
+}
+
+h2 {
+  margin: 64px 0 16px;
+  font-size: 0.82rem;
+  font-weight: 650;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.game {
+  display: grid;
+  grid-template-columns: 112px 1fr;
+  gap: 22px;
+  align-items: center;
+  padding: 18px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  width: 112px;
+  height: 112px;
+  padding: 8px;
+  background: #ead9c4;
+  border-radius: 14px;
+}
+
+.board span {
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  background: var(--tile);
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.board span:nth-child(2) { background: #f6d7b0; }
+.board span:nth-child(3) { background: var(--tile-deep); }
+.board span:nth-child(4) { background: #e7b07a; }
+
+.game h3 {
+  margin: 0 0 6px;
+  font-size: 1.25rem;
+}
+
+.game p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.meta {
+  margin-top: 10px !important;
+  font-size: 0.9rem;
+}
+
+.about p {
+  margin: 0;
+  max-width: 36rem;
+}
+
+footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 0 32px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+footer a {
+  color: var(--muted);
+}
+
+.policy h1 {
+  font-size: clamp(2rem, 5vw, 3rem);
+}
+
+.policy p,
+.policy li {
+  color: var(--muted);
+}
+
+.policy h2 {
+  margin: 32px 0 8px;
+  color: var(--ink);
+  letter-spacing: 0;
+  text-transform: none;
+  font-size: 1.05rem;
+}
+
+.policy ul {
+  margin: 8px 0 0;
+  padding-left: 1.15rem;
+}
+
+.updated {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+@media (max-width: 560px) {
+  .game {
+    grid-template-columns: 1fr;
+  }
+}
