@@ -1,12 +1,31 @@
 :root {
-  --paper: #f6f1e8;
+  color-scheme: light;
+  --paper: #f7f3eb;
   --ink: #3d2a1c;
-  --muted: #6f5644;
-  --line: #e4d8c8;
-  --card: #fffaf3;
+  --muted: #786351;
+  --line: #e6dbcd;
+  --card: #fffdf9;
   --accent: #c56a2d;
   --tile: #f3e2cc;
   --tile-deep: #e8c9a4;
+  --tile-strong: #a9521d;
+  --soft: #efe5d7;
+  --shadow: 0 18px 48px rgb(61 42 28 / 7%);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #171513;
+  --ink: #f4ede3;
+  --muted: #b7a99a;
+  --line: #39322b;
+  --card: #211e1a;
+  --accent: #e99a5c;
+  --tile: #5a4534;
+  --tile-deep: #795b3e;
+  --tile-strong: #8c481e;
+  --soft: #29231d;
+  --shadow: 0 18px 48px rgb(0 0 0 / 22%);
 }
 
 * {
@@ -15,15 +34,19 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 24px;
 }
 
 body {
-  margin: 0;
   min-height: 100vh;
+  margin: 0;
   color: var(--ink);
-  background: var(--paper);
+  background:
+    radial-gradient(ellipse at 12% 0%, rgb(197 106 45 / 8%), transparent 34rem),
+    var(--paper);
   font-family: "Segoe UI", system-ui, sans-serif;
   line-height: 1.55;
+  transition: background-color 180ms ease, color 180ms ease;
 }
 
 a {
@@ -31,7 +54,7 @@ a {
 }
 
 .wrap {
-  width: min(720px, calc(100% - 40px));
+  width: min(780px, calc(100% - 40px));
   margin: 0 auto;
 }
 
@@ -39,24 +62,52 @@ header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 28px 0 8px;
+  gap: 18px;
+  padding: 24px 0 18px;
+  border-bottom: 1px solid var(--line);
 }
 
 .brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
   font-weight: 650;
   letter-spacing: -0.02em;
   text-decoration: none;
+  white-space: nowrap;
+}
+
+.brand::before {
+  width: 24px;
+  height: 24px;
+  border-radius: 8px;
+  background:
+    linear-gradient(var(--paper), var(--paper)) 5px 5px / 5px 5px,
+    linear-gradient(#f6d7b0, #f6d7b0) 14px 5px / 5px 5px,
+    linear-gradient(var(--tile-deep), var(--tile-deep)) 5px 14px / 5px 5px,
+    linear-gradient(var(--accent), var(--accent)) 14px 14px / 5px 5px,
+    var(--tile-deep);
+  background-repeat: no-repeat;
+  content: "";
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 20px;
 }
 
 nav {
   display: flex;
-  gap: 18px;
+  align-items: center;
+  gap: 20px;
 }
 
 nav a {
   color: var(--muted);
-  text-decoration: none;
   font-size: 0.95rem;
+  text-decoration: none;
+  transition: color 150ms ease;
 }
 
 nav a:hover,
@@ -64,8 +115,72 @@ nav a[aria-current="page"] {
   color: var(--ink);
 }
 
+.theme-toggle {
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--ink);
+  background: var(--card);
+  font: inherit;
+  font-size: 0.86rem;
+  cursor: pointer;
+  transition: border-color 150ms ease, background-color 180ms ease, transform 150ms ease;
+}
+
+.theme-toggle::before {
+  margin-right: 7px;
+  color: var(--accent);
+  content: "☾";
+}
+
+:root[data-theme="dark"] .theme-toggle::before {
+  content: "☀";
+}
+
+.theme-toggle:hover {
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+
+.theme-toggle:focus-visible,
+a:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
 main {
-  padding: 48px 0 72px;
+  padding: 38px 0 72px;
+}
+
+.intro {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(28px, 6vw, 52px);
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  background:
+    radial-gradient(circle at 90% 18%, rgb(197 106 45 / 11%), transparent 13rem),
+    var(--card);
+  box-shadow: var(--shadow);
+}
+
+.intro::after {
+  position: absolute;
+  top: 52px;
+  right: 56px;
+  width: 12px;
+  height: 12px;
+  border-radius: 4px;
+  background: var(--accent);
+  box-shadow:
+    18px 0 0 var(--tile-deep),
+    36px 0 0 var(--tile),
+    0 18px 0 var(--tile),
+    18px 18px 0 var(--accent),
+    36px 18px 0 var(--tile-deep);
+  content: "";
+  opacity: 0.72;
+  transform: rotate(8deg);
 }
 
 .kicker {
@@ -80,63 +195,94 @@ main {
 h1 {
   margin: 0;
   font-family: Georgia, "Iowan Old Style", serif;
-  font-size: clamp(2.6rem, 6vw, 4.2rem);
+  font-size: clamp(2.6rem, 7vw, 4.6rem);
   font-weight: 500;
   letter-spacing: -0.03em;
-  line-height: 1.05;
+  line-height: 1.02;
 }
 
 .lede {
-  max-width: 28rem;
-  margin: 16px 0 0;
+  max-width: 27rem;
+  margin: 18px 0 0;
   color: var(--muted);
-  font-size: 1.12rem;
+  font-size: clamp(1rem, 2.5vw, 1.15rem);
+}
+
+.intro-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 24px;
+  color: var(--accent);
+  font-size: 0.94rem;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.intro-link span {
+  transition: transform 150ms ease;
+}
+
+.intro-link:hover span {
+  transform: translateY(3px);
 }
 
 h2 {
-  margin: 64px 0 16px;
+  margin: 58px 0 16px;
+  color: var(--muted);
   font-size: 0.82rem;
   font-weight: 650;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--muted);
 }
 
 .game {
   display: grid;
-  grid-template-columns: 112px 1fr;
-  gap: 22px;
+  grid-template-columns: 120px minmax(0, 1fr);
+  gap: 24px;
   align-items: center;
-  padding: 18px;
-  background: var(--card);
+  padding: 22px;
   border: 1px solid var(--line);
-  border-radius: 18px;
+  border-radius: 22px;
+  background: var(--card);
+  box-shadow: var(--shadow);
+  transition: border-color 160ms ease, transform 160ms ease;
+}
+
+.game:hover {
+  border-color: var(--tile-deep);
+  transform: translateY(-2px);
 }
 
 .board {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 6px;
-  width: 112px;
-  height: 112px;
-  padding: 8px;
-  background: #ead9c4;
-  border-radius: 14px;
+  width: 120px;
+  height: 120px;
+  padding: 9px;
+  border-radius: 16px;
+  background: var(--soft);
 }
 
 .board span {
   display: grid;
   place-items: center;
   border-radius: 8px;
-  background: var(--tile);
   color: var(--ink);
-  font-weight: 700;
+  background: var(--tile);
   font-size: 0.95rem;
+  font-weight: 700;
 }
 
-.board span:nth-child(2) { background: #f6d7b0; }
-.board span:nth-child(3) { background: var(--tile-deep); }
-.board span:nth-child(4) { background: #e7b07a; }
+.board span:nth-child(3) {
+  background: var(--tile-deep);
+}
+
+.board span:nth-child(4) {
+  color: #fffaf3;
+  background: var(--tile-strong);
+}
 
 .game h3 {
   margin: 0 0 6px;
@@ -150,19 +296,32 @@ h2 {
 
 .meta {
   margin-top: 10px !important;
-  font-size: 0.9rem;
+}
+
+.meta span {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  color: var(--muted);
+  background: var(--soft);
+  font-size: 0.8rem;
 }
 
 .about p {
-  margin: 0;
   max-width: 36rem;
+  margin: 0;
+  padding: 20px 22px;
+  border-left: 3px solid var(--accent);
+  border-radius: 0 14px 14px 0;
+  color: var(--muted);
+  background: var(--card);
 }
 
 footer {
   display: flex;
   justify-content: space-between;
   gap: 16px;
-  padding: 18px 0 32px;
+  padding: 20px 0 32px;
   border-top: 1px solid var(--line);
   color: var(--muted);
   font-size: 0.92rem;
@@ -173,7 +332,7 @@ footer a {
 }
 
 .policy h1 {
-  font-size: clamp(2rem, 5vw, 3rem);
+  font-size: clamp(2.4rem, 5vw, 3.4rem);
 }
 
 .policy p,
@@ -181,12 +340,16 @@ footer a {
   color: var(--muted);
 }
 
+.policy > p {
+  max-width: 42rem;
+}
+
 .policy h2 {
   margin: 32px 0 8px;
   color: var(--ink);
+  font-size: 1.05rem;
   letter-spacing: 0;
   text-transform: none;
-  font-size: 1.05rem;
 }
 
 .policy ul {
@@ -201,7 +364,78 @@ footer a {
 }
 
 @media (max-width: 560px) {
+  header {
+    align-items: flex-start;
+  }
+
+  .header-actions {
+    align-items: flex-end;
+    flex-direction: column-reverse;
+    gap: 10px;
+  }
+
+  nav {
+    gap: 14px;
+  }
+
+  .intro {
+    border-radius: 22px;
+  }
+
+  .intro::after {
+    top: 36px;
+    right: 30px;
+    transform: scale(0.75) rotate(8deg);
+    transform-origin: top right;
+  }
+
+  .intro h1 {
+    max-width: 12ch;
+  }
+
   .game {
-    grid-template-columns: 1fr;
+    grid-template-columns: 88px minmax(0, 1fr);
+    gap: 16px;
+    padding: 16px;
+  }
+
+  .board {
+    width: 88px;
+    height: 88px;
+    gap: 5px;
+    padding: 7px;
+  }
+
+  .board span {
+    font-size: 0.82rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .wrap {
+    width: min(780px, calc(100% - 28px));
+  }
+
+  header,
+  .header-actions {
+    gap: 8px;
+  }
+
+  nav {
+    gap: 10px;
+  }
+
+  .theme-toggle {
+    padding: 6px 9px;
+    font-size: 0.8rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
   }
 }
